@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQ & Support - ElectroFix Repair Shop</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@500;700;800;900&display=swap"
         rel="stylesheet">
@@ -306,7 +307,7 @@
         /* BUTTONS */
         .btn {
             padding: 10px 24px;
-            font-weight: 700;
+            font-weight: 600;
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -417,7 +418,7 @@
 
         footer h4 {
             color: var(--text-main);
-            font-weight: 700;
+            font-weight: 600;
             font-size: 1.1rem;
             margin-bottom: 20px;
         }
@@ -460,6 +461,24 @@
             padding: 24px 0;
             margin-top: 40px;
         }
+
+        @keyframes subtle-blink {
+
+            0%,
+            100% {
+                border-color: rgba(59, 130, 246, 0.2);
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.1);
+            }
+
+            50% {
+                border-color: rgba(59, 130, 246, 0.8);
+                box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+            }
+        }
+
+        .btn-flash {
+            animation: subtle-blink 2s infinite ease-in-out;
+        }
     </style>
 </head>
 
@@ -474,14 +493,15 @@
             <!-- Logo -->
             <div class="flex items-center flex-1 w-full justify-start">
                 <a href="index.html"
-                    class="brand-font text-2xl lg:text-3xl font-bold tracking-tight flex items-center gap-2"
+                    class="brand-font text-2xl lg:text-3xl font-semibold tracking-tight flex items-center gap-2"
                     style="color: var(--text-main); text-decoration: none;">
                     <i class="fa-solid fa-plug-circle-bolt text-[var(--accent-color)]"></i> ElectroFix
                 </a>
             </div>
 
             <!-- Center Links -->
-            <div class="hidden xl:flex justify-center items-center shrink-0 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-full px-4 py-1 shadow-sm">
+            <div
+                class="hidden xl:flex justify-center items-center shrink-0 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-full px-4 py-1 shadow-sm">
                 <div class="dropdown">
                     <div class="nav-link">Home <i class="fas fa-chevron-down text-[8px] ms-1 opacity-70"></i>
                     </div>
@@ -499,18 +519,15 @@
                 <a href="blog.html" class="nav-link">Blog</a>
                 <a href="faq.html" class="nav-link active">FAQ</a>
                 <a href="contact.html" class="nav-link">Contact</a>
-                <a href="delivery.html" class="nav-link text-blue-600 font-bold bg-blue-50 px-3 rounded-md border border-blue-200">Delivery</a>
+                <a href="delivery.html"
+                    class="nav-link text-blue-600 font-semibold bg-blue-50 px-3 rounded-md border border-blue-200 btn-flash">Delivery</a>
             </div>
 
             <!-- Right Controls: RTL, Theme, Login, Register -->
             <div class="hidden xl:flex items-center justify-end flex-1 w-full gap-3">
-                <!-- Login / Register -->
-                <a href="login.html" class="btn btn-outline !py-2.5 !px-5 text-xs">Login</a>
-                <a href="register.html" class="btn btn-solid !py-2.5 !px-5 text-xs shadow-md">Register</a>
-
                 <!-- RTL Toggle -->
                 <button id="rtl-btn"
-                    class="w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] hover:border-[var(--accent-color)] hover:text-[var(--accent-color)] transition-all text-[10px] font-black tracking-wider"
+                    class="w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] hover:border-[var(--accent-color)] hover:text-[var(--accent-color)] transition-all text-[10px] font-semibold tracking-wider"
                     title="Toggle RTL">RTL</button>
 
                 <!-- Dark / Light Toggle -->
@@ -518,6 +535,10 @@
                     <i class="fas fa-sun"></i><i class="fas fa-moon"></i>
                     <div class="thumb"></div>
                 </div>
+
+                <!-- Login / Register -->
+                <a href="login.html" class="btn btn-outline !py-2.5 !px-5 text-xs">Login</a>
+                <a href="register.html" class="btn btn-solid !py-2.5 !px-5 text-xs shadow-md">Register</a>
             </div>
 
             <!-- Mobile Hamburger -->
@@ -538,7 +559,7 @@
         <div
             class="w-full px-6 py-5 flex justify-between items-center border-b border-[var(--border-color)] shrink-0 bg-[var(--bg-secondary)]">
             <a href="index.html"
-                class="brand-font text-2xl lg:text-3xl font-bold tracking-tight flex items-center gap-2"
+                class="brand-font text-2xl lg:text-3xl font-semibold tracking-tight flex items-center gap-2"
                 style="color: var(--text-main); text-decoration: none;">
                 <i class="fa-solid fa-plug-circle-bolt text-[var(--accent-color)]"></i> ElectroFix
             </a>
@@ -556,7 +577,8 @@
             <a href="services.html" class="mobile-link">Services</a>
             <a href="pricing.html" class="mobile-link">Pricing</a>
             <a href="blog.html" class="mobile-link">Blog</a>
-            <a href="faq.html" class="mobile-link" style="color: var(--accent-color); border-top: 1px dashed var(--border-color);">FAQ</a>
+            <a href="faq.html" class="mobile-link"
+                style="color: var(--accent-color); border-top: 1px dashed var(--border-color);">FAQ</a>
             <a href="contact.html" class="mobile-link">Contact</a>
             <a href="delivery.html" class="mobile-link text-blue-600">Delivery</a>
         </div>
@@ -565,7 +587,7 @@
             class="w-full px-6 py-6 border-t border-[var(--border-color)] flex flex-col gap-5 shrink-0 bg-[var(--bg-secondary)]">
             <div class="flex justify-between items-center w-full">
                 <div class="flex items-center gap-3">
-                    <span class="text-[var(--text-muted)] font-bold text-[10px] uppercase tracking-widest">Theme:</span>
+                    <span class="text-[var(--text-muted)] font-semibold text-[10px] uppercase tracking-widest">Theme:</span>
                     <div id="theme-toggle-mobile"
                         class="theme-toggle-pill border-[var(--border-color)] bg-[var(--bg-card)]"><i
                             class="fas fa-sun text-amber-500"></i><i class="fas fa-moon text-slate-400"></i>
@@ -574,9 +596,9 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <span
-                        class="text-[var(--text-muted)] font-bold text-[10px] uppercase tracking-widest">Layout:</span>
+                        class="text-[var(--text-muted)] font-semibold text-[10px] uppercase tracking-widest">Layout:</span>
                     <button id="rtl-toggle-mobile"
-                        class="text-[10px] font-black text-[var(--text-main)] bg-[var(--bg-card)] border border-[var(--border-color)] px-3 py-1.5 rounded hover:border-[var(--accent-color)] transition-colors">LTR
+                        class="text-[10px] font-semibold text-[var(--text-main)] bg-[var(--bg-card)] border border-[var(--border-color)] px-3 py-1.5 rounded hover:border-[var(--accent-color)] transition-colors">LTR
                         / RTL</button>
                 </div>
             </div>
@@ -590,85 +612,109 @@
     </div>
 
     <!-- ================= FAQ HERO BANNER SECTION ================= -->
-    <section class="relative bg-[var(--bg-color)] min-h-[calc(100dvh-75px)] flex items-center py-10 lg:py-0 overflow-hidden transition-colors duration-300">
+    <section
+        class="relative bg-[var(--bg-color)] min-h-[calc(100dvh-75px)] flex items-center py-10 lg:py-0 overflow-hidden transition-colors duration-300">
         <!-- Decorative Background Shape for Image Side -->
-        <div class="absolute top-0 right-0 w-[45%] h-[95%] bg-[var(--bg-secondary)] rounded-bl-[120px] z-0 hidden lg:block border-l border-b border-[var(--border-color)]">
+        <div
+            class="absolute top-0 right-0 w-[45%] h-[95%] bg-[var(--bg-secondary)] rounded-bl-[120px] z-0 hidden lg:block border-l border-b border-[var(--border-color)]">
         </div>
-        <div class="w-full max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            
+        <div
+            class="w-full max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
             <!-- Left Side: Text Content -->
             <div class="flex flex-col items-start text-start mt-8 lg:mt-0">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--menu-hover-bg)] text-[var(--accent-color)] text-xs font-bold uppercase tracking-widest mb-6 border border-[var(--accent-color)]/20 shadow-sm">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--menu-hover-bg)] text-[var(--accent-color)] text-xs font-semibold uppercase tracking-widest mb-6 border border-[var(--accent-color)]/20 shadow-sm">
                     <i class="fas fa-question-circle text-blue-500"></i> Support Center
                 </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.15] mb-6 text-[var(--text-main)] tracking-tight brand-font">
+                <h1
+                    class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.15] mb-6 text-[var(--text-main)] tracking-tight brand-font">
                     We Have <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-color)] to-[var(--accent-dark)]">Answers</span> for You.
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-color)] to-[var(--accent-dark)]">Answers</span>
+                    for You.
                 </h1>
                 <p class="text-[var(--text-muted)] text-base md:text-lg leading-relaxed max-w-lg mb-8 font-medium">
-                    Got a question about our repair processes, warranties, or pricing? Browse our most frequently asked questions below to find quick and detailed answers.
+                    Got a question about our repair processes, warranties, or pricing? Browse our most frequently asked
+                    questions below to find quick and detailed answers.
                 </p>
-                
+
                 <!-- Feature list grid -->
                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 mb-10 w-full max-w-lg">
-                    <li class="flex items-center gap-3 text-[var(--text-main)] font-bold text-sm">
-                        <div class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm"><i class="fas fa-clock text-[10px]"></i></div>
+                    <li class="flex items-center gap-3 text-[var(--text-main)] font-semibold text-sm">
+                        <div
+                            class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="fas fa-clock text-[10px]"></i></div>
                         Quick Resolutions
                     </li>
-                    <li class="flex items-center gap-3 text-[var(--text-main)] font-bold text-sm">
-                        <div class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm"><i class="fas fa-headset text-[10px]"></i></div>
+                    <li class="flex items-center gap-3 text-[var(--text-main)] font-semibold text-sm">
+                        <div
+                            class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="fas fa-headset text-[10px]"></i></div>
                         24/7 Live Support
                     </li>
-                    <li class="flex items-center gap-3 text-[var(--text-main)] font-bold text-sm">
-                        <div class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm"><i class="fas fa-file-invoice text-[10px]"></i></div>
+                    <li class="flex items-center gap-3 text-[var(--text-main)] font-semibold text-sm">
+                        <div
+                            class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="fas fa-file-invoice text-[10px]"></i></div>
                         Billing Inquiries
                     </li>
-                    <li class="flex items-center gap-3 text-[var(--text-main)] font-bold text-sm">
-                        <div class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm"><i class="fas fa-shield-alt text-[10px]"></i></div>
+                    <li class="flex items-center gap-3 text-[var(--text-main)] font-semibold text-sm">
+                        <div
+                            class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="fas fa-shield-alt text-[10px]"></i></div>
                         Warranty Details
                     </li>
                 </ul>
 
                 <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                     <!-- Anchor or Redirect Links -->
-                    <a href="#faq-section" class="btn btn-solid w-full sm:w-auto group !py-4 !px-8 text-sm flex justify-center items-center gap-3 shadow-lg shadow-blue-500/30">
+                    <a href="#faq-section"
+                        class="btn btn-solid w-full sm:w-auto group !py-4 !px-8 text-sm flex justify-center items-center gap-3 shadow-lg shadow-blue-500/30">
                         <span>Read FAQs</span>
                         <i class="fas fa-arrow-down transition-transform group-hover:translate-y-1"></i>
                     </a>
-                    <a href="contact.html" class="btn btn-outline w-full sm:w-auto !py-4 !px-8 text-sm transition-all flex justify-center items-center gap-2 bg-[var(--bg-card)]">
+                    <a href="contact.html"
+                        class="btn btn-outline w-full sm:w-auto !py-4 !px-8 text-sm transition-all flex justify-center items-center gap-2 bg-[var(--bg-card)]">
                         <i class="fas fa-envelope"></i> Contact Support
                     </a>
                 </div>
             </div>
 
             <!-- Right Side: Image with Floating Card -->
-            <div class="relative w-full h-full flex items-center justify-center lg:justify-end">
+            <div class="w-full h-full flex items-center justify-center lg:justify-end mt-12 lg:mt-0">
+                <div class="relative w-full max-w-[500px]">
                 <!-- Main Featured Image -->
-                <div class="relative w-full max-w-[500px] max-h-[60vh] rounded-2xl overflow-hidden shadow-2xl border-[8px] border-[var(--bg-card)] z-10">
-                    <img src="images/pexels-multitech-institute-2151665718-31800980.jpg" alt="Customer support specialist" class="w-full h-full object-cover aspect-square md:aspect-[4/5] hover:scale-105 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-transparent"></div>
+                <div
+                    class="relative w-full max-h-[60vh] rounded-2xl overflow-hidden shadow-2xl border-[8px] border-[var(--bg-card)] z-10">
+                    <img src="images/pexels-multitech-institute-2151665718-31800980.jpg"
+                        alt="Customer support specialist"
+                        class="w-full h-full object-cover aspect-square md:aspect-[4/5] hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-transparent">
+                    </div>
                 </div>
 
                 <!-- Floating Info Card -->
-                <div class="absolute bottom-6 -left-2 sm:-left-8 lg:-left-12 z-20 bg-[var(--bg-card)] p-5 rounded-2xl shadow-2xl border border-[var(--border-color)] flex items-center gap-4 animate-float">
-                    <div class="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-2xl shrink-0 border border-blue-200">
+                <div
+                    class="absolute bottom-6 -left-2 sm:-left-8 lg:-left-12 z-20 bg-[var(--bg-card)] p-5 rounded-2xl shadow-2xl border border-[var(--border-color)] flex items-center gap-4 animate-float">
+                    <div
+                        class="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-2xl shrink-0 border border-blue-200">
                         <i class="fa-solid fa-phone-volume"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-[var(--text-main)] text-sm mb-1 brand-font">Need Help Fast?</h4>
-                        <p class="text-[var(--text-muted)] text-xs font-bold">Call 1-800-555-REPAIR</p>
+                        <h4 class="font-semibold text-[var(--text-main)] text-sm mb-1 brand-font">Need Help Fast?</h4>
+                        <p class="text-[var(--text-muted)] text-xs font-semibold">Call 1-800-555-REPAIR</p>
                     </div>
                 </div>
 
-                <!-- Floating Decor Badge -->
-                <div class="absolute top-10 -right-4 sm:-right-8 z-20 bg-[var(--accent-color)] text-white px-4 py-3 rounded-xl shadow-xl flex flex-col items-center justify-center rotate-6">
-                    <span class="text-2xl font-black brand-font leading-none">#1</span>
-                    <span class="text-[9px] uppercase tracking-wider font-bold mt-1">In Support</span>
-                </div>
-
                 <!-- Soft Glow Effects -->
-                <div class="absolute top-20 right-10 w-40 h-40 bg-[var(--accent-color)] opacity-10 rounded-full blur-3xl z-0 pointer-events-none"></div>
-                <div class="absolute bottom-10 left-10 w-40 h-40 bg-indigo-500 opacity-10 rounded-full blur-3xl z-0 pointer-events-none"></div>
+                <div
+                    class="absolute top-20 right-10 w-40 h-40 bg-[var(--accent-color)] opacity-10 rounded-full blur-3xl z-0 pointer-events-none">
+                </div>
+                <div
+                    class="absolute bottom-10 left-10 w-40 h-40 bg-indigo-500 opacity-10 rounded-full blur-3xl z-0 pointer-events-none">
+                </div>
+            </div>
             </div>
         </div>
     </section>
@@ -679,75 +725,104 @@
     <section id="faq-section" class="py-24 bg-[var(--bg-secondary)] border-b border-[var(--border-color)]">
         <div class="max-w-4xl mx-auto px-6">
             <div class="text-center mb-16">
-                <span class="text-[var(--accent-color)] font-bold text-sm uppercase tracking-widest block mb-2">General Inquiries</span>
-                <h2 class="text-3xl md:text-5xl font-black brand-font mb-4" style="color: var(--text-main);">Service & Booking FAQ</h2>
-                <p class="text-[var(--text-muted)] text-lg">Everything you need to know about our repair process, guarantees, and pricing.</p>
+                <span class="text-[var(--accent-color)] font-semibold text-sm uppercase tracking-widest block mb-2">General
+                    Inquiries</span>
+                <h2 class="text-3xl md:text-5xl font-semibold brand-font mb-4" style="color: var(--text-main);">Service &
+                    Booking FAQ</h2>
+                <p class="text-[var(--text-muted)] text-lg">Everything you need to know about our repair process,
+                    guarantees, and pricing.</p>
             </div>
 
             <div class="flex flex-col gap-4">
                 <!-- Question 1 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         Do you offer same-day repair services?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        Yes, we offer same-day repair services for the majority of our bookings. To guarantee a same-day visit, please try to contact us or book your appointment online before 12:00 PM.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        Yes, we offer same-day repair services for the majority of our bookings. To guarantee a same-day
+                        visit, please try to contact us or book your appointment online before 12:00 PM.
                     </div>
                 </div>
 
                 <!-- Question 2 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         Is there a warranty on your repairs?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        Absolutely. We stand by our work. Every repair comes with a comprehensive 90-day guarantee that covers both the replacement parts we use and the labor provided by our technicians.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        Absolutely. We stand by our work. Every repair comes with a comprehensive 90-day guarantee that
+                        covers both the replacement parts we use and the labor provided by our technicians.
                     </div>
                 </div>
 
                 <!-- Question 3 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         Do I have to pay the diagnostic fee if I proceed with the repair?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        No. While we charge a standard $49 diagnostic fee to come out and inspect the appliance, this fee is 100% waived if you choose to move forward with the repair quote provided by our technician.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        No. While we charge a standard $49 diagnostic fee to come out and inspect the appliance, this
+                        fee is 100% waived if you choose to move forward with the repair quote provided by our
+                        technician.
                     </div>
                 </div>
 
                 <!-- Question 4 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         What brands of appliances do you service?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        Our technicians are trained to repair all major household and commercial brands. This includes Samsung, LG, Whirlpool, GE, Maytag, Bosch, KitchenAid, Frigidaire, and many more premium lines.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        Our technicians are trained to repair all major household and commercial brands. This includes
+                        Samsung, LG, Whirlpool, GE, Maytag, Bosch, KitchenAid, Frigidaire, and many more premium lines.
                     </div>
                 </div>
 
                 <!-- Question 5 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         Are your technicians licensed and insured?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        Yes! Your safety and property are our top priority. Every ElectroFix technician is fully certified, rigorously background-checked, and carries full liability insurance.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        Yes! Your safety and property are our top priority. Every ElectroFix technician is fully
+                        certified, rigorously background-checked, and carries full liability insurance.
                     </div>
                 </div>
 
                 <!-- Question 6 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         What forms of payment do you accept?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        We aim to make things convenient. We accept all major credit cards (Visa, MasterCard, Amex, Discover), debit cards, cash, and modern mobile payments like Apple Pay and Google Pay directly at your door.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        We aim to make things convenient. We accept all major credit cards (Visa, MasterCard, Amex,
+                        Discover), debit cards, cash, and modern mobile payments like Apple Pay and Google Pay directly
+                        at your door.
                     </div>
                 </div>
             </div>
@@ -758,75 +833,108 @@
     <section class="py-24 bg-[var(--bg-color)] border-b border-[var(--border-color)]">
         <div class="max-w-4xl mx-auto px-6">
             <div class="text-center mb-16">
-                <span class="text-[var(--accent-color)] font-bold text-sm uppercase tracking-widest block mb-2">Technical Support</span>
-                <h2 class="text-3xl md:text-5xl font-black brand-font mb-4" style="color: var(--text-main);">Common Troubleshooting</h2>
-                <p class="text-[var(--text-muted)] text-lg">Quick answers to the most frequent appliance issues our customers face.</p>
+                <span
+                    class="text-[var(--accent-color)] font-semibold text-sm uppercase tracking-widest block mb-2">Technical
+                    Support</span>
+                <h2 class="text-3xl md:text-5xl font-semibold brand-font mb-4" style="color: var(--text-main);">Common
+                    Troubleshooting</h2>
+                <p class="text-[var(--text-muted)] text-lg">Quick answers to the most frequent appliance issues our
+                    customers face.</p>
             </div>
 
             <div class="flex flex-col gap-4">
                 <!-- Question 1 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         Why is my refrigerator not cooling properly?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        A warm fridge is often caused by dirty condenser coils, a blocked air vent, a failing compressor, or a faulty thermostat. Check if your coils need vacuuming first; if that doesn't work, give us a call.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        A warm fridge is often caused by dirty condenser coils, a blocked air vent, a failing
+                        compressor, or a faulty thermostat. Check if your coils need vacuuming first; if that doesn't
+                        work, give us a call.
                     </div>
                 </div>
 
                 <!-- Question 2 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         Why does my front-load washing machine smell bad?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        Front-load washers easily trap moisture. The smell is usually due to mildew in the rubber door gasket or a clogged drain filter. We recommend wiping the gasket dry after use and running a self-clean cycle monthly.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        Front-load washers easily trap moisture. The smell is usually due to mildew in the rubber door
+                        gasket or a clogged drain filter. We recommend wiping the gasket dry after use and running a
+                        self-clean cycle monthly.
                     </div>
                 </div>
 
                 <!-- Question 3 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         My oven isn't heating evenly, what should I do?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        Uneven heating is typically caused by a faulty bake element or a broken temperature sensor. If you notice your food burning on one side and raw on the other, the heating element likely requires professional replacement.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        Uneven heating is typically caused by a faulty bake element or a broken temperature sensor. If
+                        you notice your food burning on one side and raw on the other, the heating element likely
+                        requires professional replacement.
                     </div>
                 </div>
 
                 <!-- Question 4 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         Why is my AC unit blowing warm air?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        Warm air from an AC can indicate low refrigerant levels, a heavily soiled air filter restricting airflow, or a failing external compressor. Turn the unit off to prevent damage and schedule an inspection.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        Warm air from an AC can indicate low refrigerant levels, a heavily soiled air filter restricting
+                        airflow, or a failing external compressor. Turn the unit off to prevent damage and schedule an
+                        inspection.
                     </div>
                 </div>
 
                 <!-- Question 5 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         Why is my dishwasher leaving residue on my plates?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        This could be due to a clogged internal spray arm, a dirty drain filter at the bottom of the tub, or simply using the wrong type of detergent for your water hardness.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        This could be due to a clogged internal spray arm, a dirty drain filter at the bottom of the
+                        tub, or simply using the wrong type of detergent for your water hardness.
                     </div>
                 </div>
 
                 <!-- Question 6 -->
-                <div class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
-                    <button class="faq-toggle w-full text-left px-6 py-5 font-bold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
+                <div
+                    class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:border-[var(--accent-color)]">
+                    <button
+                        class="faq-toggle w-full text-left px-6 py-5 font-semibold text-[var(--text-main)] flex justify-between items-center focus:outline-none transition-colors duration-300 text-base md:text-lg">
                         Why is my dryer making a loud squeaking noise?
                         <i class="fas fa-chevron-down text-[var(--accent-color)] transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
-                        A squeaking or thumping dryer usually points to a worn-out drum belt, a faulty idler pulley, or bad drum support rollers. Continuing to run it can snap the belt, so it's best to have it serviced immediately.
+                    <div
+                        class="faq-content hidden px-6 pb-6 text-[var(--text-muted)] text-sm leading-relaxed border-t border-[var(--border-color)] pt-4 mt-2">
+                        A squeaking or thumping dryer usually points to a worn-out drum belt, a faulty idler pulley, or
+                        bad drum support rollers. Continuing to run it can snap the belt, so it's best to have it
+                        serviced immediately.
                     </div>
                 </div>
             </div>
@@ -842,7 +950,7 @@
                 toggle.addEventListener('click', () => {
                     const content = toggle.nextElementSibling;
                     const icon = toggle.querySelector('i');
-                    
+
                     // Optional: Close all other open FAQs (Accordion style)
                     document.querySelectorAll('.faq-content').forEach(otherContent => {
                         if (otherContent !== content && !otherContent.classList.contains('hidden')) {
@@ -876,7 +984,7 @@
                 <div class="lg:col-span-4">
                     <div class="mb-6">
                         <a href="index.html"
-                            class="brand-font text-2xl lg:text-3xl font-bold tracking-tight flex items-center gap-2"
+                            class="brand-font text-2xl lg:text-3xl font-semibold tracking-tight flex items-center gap-2"
                             style="color: var(--text-main) !important; text-decoration: none;">
                             <i class="fa-solid fa-plug-circle-bolt text-[var(--accent-color)]"></i> ElectroFix
                         </a>
@@ -888,7 +996,7 @@
                     <div class="flex space-x-3">
                         <a href="#" class="social-link-circle"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="social-link-circle"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-link-circle"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link-circle"><i class="fa-brands fa-x-twitter"></i></a>
                     </div>
                 </div>
 
@@ -924,7 +1032,7 @@
                                         90210</span></li>
                                 <li class="flex items-center"><i class="fas fa-phone me-3 shrink-0"
                                         style="color: var(--accent-color);"></i><a href="tel:+18005559463"
-                                        class="break-all font-bold">1-800-555-REPAIR</a></li>
+                                        class="break-all font-semibold">1-800-555-REPAIR</a></li>
                                 <li class="flex items-center"><i class="fas fa-envelope me-3 shrink-0"
                                         style="color: var(--accent-color);"></i><a href="mailto:support@electrofix.com"
                                         class="break-all">support@electrofix.com</a></li>

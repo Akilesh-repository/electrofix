@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ElectroFix - Electrical Appliance Repair Shop</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@500;700;800;900&display=swap"
         rel="stylesheet">
@@ -306,7 +308,7 @@
         /* BUTTONS */
         .btn {
             padding: 10px 24px;
-            font-weight: 700;
+            font-weight: 600;
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -417,7 +419,7 @@
 
         footer h4 {
             color: var(--text-main);
-            font-weight: 700;
+            font-weight: 600;
             font-size: 1.1rem;
             margin-bottom: 20px;
         }
@@ -460,6 +462,24 @@
             padding: 24px 0;
             margin-top: 40px;
         }
+
+        @keyframes subtle-blink {
+
+            0%,
+            100% {
+                border-color: rgba(59, 130, 246, 0.2);
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.1);
+            }
+
+            50% {
+                border-color: rgba(59, 130, 246, 0.8);
+                box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+            }
+        }
+
+        .btn-flash {
+            animation: subtle-blink 2s infinite ease-in-out;
+        }
     </style>
 </head>
 
@@ -474,14 +494,15 @@
             <!-- Logo -->
             <div class="flex items-center flex-1 w-full justify-start">
                 <a href="index.html"
-                    class="brand-font text-2xl lg:text-3xl font-bold tracking-tight flex items-center gap-2"
+                    class="brand-font text-2xl lg:text-3xl font-semibold tracking-tight flex items-center gap-2"
                     style="color: var(--text-main); text-decoration: none;">
                     <i class="fa-solid fa-plug-circle-bolt text-[var(--accent-color)]"></i> ElectroFix
                 </a>
             </div>
 
             <!-- Center Links -->
-            <div class="hidden xl:flex justify-center items-center shrink-0 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-full px-4 py-1 shadow-sm">
+            <div
+                class="hidden xl:flex justify-center items-center shrink-0 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-full px-4 py-1 shadow-sm">
                 <div class="dropdown">
                     <div class="nav-link active">Home <i class="fas fa-chevron-down text-[8px] ms-1 opacity-70"></i>
                     </div>
@@ -499,18 +520,15 @@
                 <a href="blog.html" class="nav-link">Blog</a>
                 <a href="faq.html" class="nav-link">FAQ</a>
                 <a href="contact.html" class="nav-link">Contact</a>
-                <a href="delivery.html" class="nav-link text-blue-600 font-bold bg-blue-50 px-3 rounded-md border border-blue-200">Delivery</a>
+                <a href="delivery.html"
+                    class="nav-link text-blue-600 font-semibold bg-blue-50 px-3 rounded-md border border-blue-200 btn-flash">Delivery</a>
             </div>
 
             <!-- Right Controls: RTL, Theme, Login, Register -->
             <div class="hidden xl:flex items-center justify-end flex-1 w-full gap-3">
-                <!-- Login / Register -->
-                <a href="login.html" class="btn btn-outline !py-2.5 !px-5 text-xs">Login</a>
-                <a href="register.html" class="btn btn-solid !py-2.5 !px-5 text-xs shadow-md">Register</a>
-
                 <!-- RTL Toggle -->
                 <button id="rtl-btn"
-                    class="w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] hover:border-[var(--accent-color)] hover:text-[var(--accent-color)] transition-all text-[10px] font-black tracking-wider"
+                    class="w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] hover:border-[var(--accent-color)] hover:text-[var(--accent-color)] transition-all text-[10px] font-semibold tracking-wider"
                     title="Toggle RTL">RTL</button>
 
                 <!-- Dark / Light Toggle -->
@@ -518,6 +536,10 @@
                     <i class="fas fa-sun"></i><i class="fas fa-moon"></i>
                     <div class="thumb"></div>
                 </div>
+
+                <!-- Login / Register -->
+                <a href="login.html" class="btn btn-outline !py-2.5 !px-5 text-xs">Login</a>
+                <a href="register.html" class="btn btn-solid !py-2.5 !px-5 text-xs shadow-md">Register</a>
             </div>
 
             <!-- Mobile Hamburger -->
@@ -538,7 +560,7 @@
         <div
             class="w-full px-6 py-5 flex justify-between items-center border-b border-[var(--border-color)] shrink-0 bg-[var(--bg-secondary)]">
             <a href="index.html"
-                class="brand-font text-2xl lg:text-3xl font-bold tracking-tight flex items-center gap-2"
+                class="brand-font text-2xl lg:text-3xl font-semibold tracking-tight flex items-center gap-2"
                 style="color: var(--text-main); text-decoration: none;">
                 <i class="fa-solid fa-plug-circle-bolt text-[var(--accent-color)]"></i> ElectroFix
             </a>
@@ -566,7 +588,7 @@
             class="w-full px-6 py-6 border-t border-[var(--border-color)] flex flex-col gap-5 shrink-0 bg-[var(--bg-secondary)]">
             <div class="flex justify-between items-center w-full">
                 <div class="flex items-center gap-3">
-                    <span class="text-[var(--text-muted)] font-bold text-[10px] uppercase tracking-widest">Theme:</span>
+                    <span class="text-[var(--text-muted)] font-semibold text-[10px] uppercase tracking-widest">Theme:</span>
                     <div id="theme-toggle-mobile"
                         class="theme-toggle-pill border-[var(--border-color)] bg-[var(--bg-card)]"><i
                             class="fas fa-sun text-amber-500"></i><i class="fas fa-moon text-slate-400"></i>
@@ -575,9 +597,9 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <span
-                        class="text-[var(--text-muted)] font-bold text-[10px] uppercase tracking-widest">Layout:</span>
+                        class="text-[var(--text-muted)] font-semibold text-[10px] uppercase tracking-widest">Layout:</span>
                     <button id="rtl-toggle-mobile"
-                        class="text-[10px] font-black text-[var(--text-main)] bg-[var(--bg-card)] border border-[var(--border-color)] px-3 py-1.5 rounded hover:border-[var(--accent-color)] transition-colors">LTR
+                        class="text-[10px] font-semibold text-[var(--text-main)] bg-[var(--bg-card)] border border-[var(--border-color)] px-3 py-1.5 rounded hover:border-[var(--accent-color)] transition-colors">LTR
                         / RTL</button>
                 </div>
             </div>
@@ -591,84 +613,109 @@
     </div>
 
     <!-- ================= NEW SPLIT-LAYOUT HERO BANNER SECTION ================= -->
-    <section class="relative bg-[var(--bg-color)] min-h-[calc(100dvh-75px)] flex items-center py-10 lg:py-0 overflow-hidden transition-colors duration-300">
-        <!-- Decorative Background Shape for Image Side -->
-        <div class="absolute top-0 right-0 w-[45%] h-[95%] bg-[var(--bg-secondary)] rounded-bl-[120px] z-0 hidden lg:block border-l border-b border-[var(--border-color)]">
+    <section
+        class="relative bg-[var(--bg-color)] min-h-[calc(100dvh-75px)] flex items-center py-10 lg:py-0 overflow-hidden transition-colors duration-300">
+        <!-- Background Image overlay like home-2 -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <img src="images/pexels-alihaki-16061070.jpg" alt="Electrical Work Background"
+                class="w-full h-full object-cover opacity-20 mix-blend-luminosity">
+            <div class="absolute inset-0 bg-gradient-to-r from-[var(--bg-color)] via-[var(--bg-color)]/90 to-[var(--bg-color)]/70"></div>
         </div>
-        <div class="w-full max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div
+            class="w-full max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <!-- Left Side: Text Content -->
             <div class="flex flex-col items-start text-start mt-8 lg:mt-0">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--menu-hover-bg)] text-[var(--accent-color)] text-xs font-bold uppercase tracking-widest mb-6 border border-[var(--accent-color)]/20 shadow-sm">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--menu-hover-bg)] text-[var(--accent-color)] text-xs font-semibold uppercase tracking-widest mb-6 border border-[var(--accent-color)]/20 shadow-sm">
                     <i class="fas fa-bolt text-yellow-500"></i> Expert Electrical Services
                 </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.15] mb-6 text-[var(--text-main)] tracking-tight brand-font">
+                <h1
+                    class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.15] mb-6 text-[var(--text-main)] tracking-tight brand-font">
                     We Bring Your <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-color)] to-[var(--accent-dark)]">Appliances</span>
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-color)] to-[var(--accent-dark)]">Appliances</span>
                     Back to Life.
                 </h1>
                 <p class="text-[var(--text-muted)] text-base md:text-lg leading-relaxed max-w-lg mb-8 font-medium">
-                    Don't let a broken appliance disrupt your day. Our certified technicians offer fast, affordable, and same-day repair services for all major household brands.
+                    Don't let a broken appliance disrupt your day. Our certified technicians offer fast, affordable, and
+                    same-day repair services for all major household brands.
                 </p>
                 <!-- Feature list grid -->
                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 mb-10 w-full max-w-lg">
-                    <li class="flex items-center gap-3 text-[var(--text-main)] font-bold text-sm">
-                        <div class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm"><i class="fas fa-check text-[10px]"></i></div>
+                    <li class="flex items-center gap-3 text-[var(--text-main)] font-semibold text-sm">
+                        <div
+                            class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="fas fa-check text-[10px]"></i></div>
                         Same-Day Service
                     </li>
-                    <li class="flex items-center gap-3 text-[var(--text-main)] font-bold text-sm">
-                        <div class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm"><i class="fas fa-check text-[10px]"></i></div>
+                    <li class="flex items-center gap-3 text-[var(--text-main)] font-semibold text-sm">
+                        <div
+                            class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="fas fa-check text-[10px]"></i></div>
                         90-Day Parts Warranty
                     </li>
-                    <li class="flex items-center gap-3 text-[var(--text-main)] font-bold text-sm">
-                        <div class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm"><i class="fas fa-check text-[10px]"></i></div>
+                    <li class="flex items-center gap-3 text-[var(--text-main)] font-semibold text-sm">
+                        <div
+                            class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="fas fa-check text-[10px]"></i></div>
                         Certified Technicians
                     </li>
-                    <li class="flex items-center gap-3 text-[var(--text-main)] font-bold text-sm">
-                        <div class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm"><i class="fas fa-check text-[10px]"></i></div>
+                    <li class="flex items-center gap-3 text-[var(--text-main)] font-semibold text-sm">
+                        <div
+                            class="w-6 h-6 rounded-full bg-[var(--accent-color)] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="fas fa-check text-[10px]"></i></div>
                         Upfront Pricing
                     </li>
                 </ul>
                 <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                     <!-- EXACT REDIRECTS -->
-                    <a href="pricing.html" class="btn btn-solid w-full sm:w-auto group !py-4 !px-8 text-sm flex justify-center items-center gap-3 shadow-lg shadow-blue-500/30">
+                    <a href="pricing.html"
+                        class="btn btn-solid w-full sm:w-auto group !py-4 !px-8 text-sm flex justify-center items-center gap-3 shadow-lg shadow-blue-500/30">
                         <span>Book a Repair</span>
-                        <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"></i>
+                        <i
+                            class="fas fa-arrow-right transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"></i>
                     </a>
-                    <a href="services.html" class="btn btn-outline w-full sm:w-auto !py-4 !px-8 text-sm transition-all flex justify-center items-center gap-2 bg-[var(--bg-card)]">
+                    <a href="services.html"
+                        class="btn btn-outline w-full sm:w-auto !py-4 !px-8 text-sm transition-all flex justify-center items-center gap-2 bg-[var(--bg-card)]">
                         <i class="fas fa-clipboard-list"></i> View Services
                     </a>
                 </div>
             </div>
             <!-- Right Side: Image with Floating Card -->
-            <div class="relative w-full h-full flex items-center justify-center lg:justify-end">
+            <div class="w-full h-full flex items-center justify-center lg:justify-end mt-12 lg:mt-0">
+                <div class="relative w-full max-w-[500px]">
                 <!-- Main Featured Image -->
-                <div class="relative w-full max-w-[500px] max-h-[60vh] rounded-2xl overflow-hidden shadow-2xl border-[8px] border-[var(--bg-card)] z-10">
-                    <img src="images/pexels-multitech-institute-2151665718-31800980.jpg" alt="Technician repairing" class="w-full h-full object-cover aspect-square md:aspect-[4/5] hover:scale-105 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-transparent"></div>
+                <div
+                    class="relative w-full max-h-[60vh] rounded-2xl overflow-hidden shadow-2xl border-[8px] border-[var(--bg-card)] z-10">
+                    <img src="images/pexels-multitech-institute-2151665718-31800980.jpg" alt="Technician repairing"
+                        class="w-full h-full object-cover aspect-square md:aspect-[4/5] hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-transparent">
+                    </div>
                 </div>
                 <!-- Floating Info Card (Emergency) -->
-                <div class="absolute bottom-6 -left-2 sm:-left-8 lg:-left-12 z-20 bg-[var(--bg-card)] p-5 rounded-2xl shadow-2xl border border-[var(--border-color)] flex items-center gap-4 animate-float">
-                    <div class="w-14 h-14 rounded-full bg-red-100 flex items-center justify-center text-red-600 text-2xl shrink-0 border border-red-200">
+                <div
+                    class="absolute bottom-6 -left-2 sm:-left-8 lg:-left-12 z-20 bg-[var(--bg-card)] p-5 rounded-2xl shadow-2xl border border-[var(--border-color)] flex items-center gap-4 animate-float">
+                    <div
+                        class="w-14 h-14 rounded-full bg-red-100 flex items-center justify-center text-red-600 text-2xl shrink-0 border border-red-200">
                         <i class="fa-solid fa-truck-fast"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-[var(--text-main)] text-sm mb-1 brand-font">Emergency Repair?</h4>
+                        <h4 class="font-semibold text-[var(--text-main)] text-sm mb-1 brand-font">Emergency Repair?</h4>
                         <p class="text-[var(--text-muted)] text-xs mb-2">We arrive in under 2 hours.</p>
                         <!-- EXACT REDIRECT -->
-                        <a href="contact.html" class="text-red-600 text-xs font-bold hover:underline flex items-center gap-1">Request Now <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                        <a href="contact.html"
+                            class="text-red-600 text-xs font-semibold hover:underline flex items-center gap-1">Request Now
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
                     </div>
-                </div>
-                <!-- Floating Decor Badge -->
-                <div class="absolute top-10 -right-4 sm:-right-8 z-20 bg-[var(--accent-color)] text-white px-4 py-3 rounded-xl shadow-xl flex flex-col items-center justify-center rotate-6">
-                    <span class="text-2xl font-black brand-font leading-none">4.9</span>
-                    <div class="flex text-yellow-400 text-[10px] my-1">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                    </div>
-                    <span class="text-[9px] uppercase tracking-wider font-bold">Top Rated</span>
                 </div>
                 <!-- Soft Glow Effects -->
-                <div class="absolute top-20 right-10 w-40 h-40 bg-[var(--accent-color)] opacity-10 rounded-full blur-3xl z-0 pointer-events-none"></div>
-                <div class="absolute bottom-10 left-10 w-40 h-40 bg-indigo-500 opacity-10 rounded-full blur-3xl z-0 pointer-events-none"></div>
+                <div
+                    class="absolute top-20 right-10 w-40 h-40 bg-[var(--accent-color)] opacity-10 rounded-full blur-3xl z-0 pointer-events-none">
+                </div>
+                <div
+                    class="absolute bottom-10 left-10 w-40 h-40 bg-indigo-500 opacity-10 rounded-full blur-3xl z-0 pointer-events-none">
+                </div>
+            </div>
             </div>
         </div>
     </section>
@@ -677,48 +724,71 @@
     <section class="py-20 bg-[var(--bg-secondary)] border-b border-[var(--border-color)]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16">
-                <span class="text-[var(--accent-color)] font-bold text-sm uppercase tracking-widest">What We Do</span>
-                <h2 class="text-3xl md:text-5xl font-black brand-font mt-2 mb-4" style="color: var(--text-main);">Our Repair Services</h2>
-                <p class="text-[var(--text-muted)] max-w-2xl mx-auto">From kitchen essentials to laundry machines, our experts handle it all with precision and care.</p>
+                <span class="text-[var(--accent-color)] font-semibold text-sm uppercase tracking-widest">What We Do</span>
+                <h2 class="text-3xl md:text-5xl font-semibold brand-font mt-2 mb-4" style="color: var(--text-main);">Our
+                    Repair Services</h2>
+                <p class="text-[var(--text-muted)] max-w-2xl mx-auto">From kitchen essentials to laundry machines, our
+                    experts handle it all with precision and care.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Card 1 -->
-                <div class="bg-[var(--bg-card)] rounded-2xl overflow-hidden shadow-lg border border-[var(--border-color)] group hover:-translate-y-2 transition-all">
+                <div
+                    class="bg-[var(--bg-card)] rounded-2xl overflow-hidden shadow-lg border border-[var(--border-color)] group hover:-translate-y-2 transition-all">
                     <div class="h-56 overflow-hidden relative">
-                        <img src="images/pexels-artempodrez-8986173.jpg" alt="Kitchen Repairs" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <img src="images/pexels-artempodrez-8986173.jpg" alt="Kitchen Repairs"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                     </div>
                     <div class="p-8 relative">
-                        <div class="w-12 h-12 bg-[var(--accent-color)] text-white rounded-full flex items-center justify-center absolute -top-6 right-6 border-4 border-[var(--bg-card)]"><i class="fas fa-blender"></i></div>
-                        <h3 class="text-xl font-bold brand-font mb-3 text-[var(--text-main)]">Kitchen Appliances</h3>
-                        <p class="text-[var(--text-muted)] text-sm mb-4 leading-relaxed">Refrigerators, ovens, and microwaves repaired efficiently to keep your kitchen running.</p>
-                        <a href="services.html" class="text-[var(--accent-color)] font-bold text-sm hover:underline flex items-center gap-2">Learn More <i class="fas fa-arrow-right"></i></a>
+                        <div
+                            class="w-12 h-12 bg-[var(--accent-color)] text-white rounded-full flex items-center justify-center absolute -top-6 right-6 border-4 border-[var(--bg-card)]">
+                            <i class="fas fa-blender"></i></div>
+                        <h3 class="text-xl font-semibold brand-font mb-3 text-[var(--text-main)]">Kitchen Appliances</h3>
+                        <p class="text-[var(--text-muted)] text-sm mb-4 leading-relaxed">Refrigerators, ovens, and
+                            microwaves repaired efficiently to keep your kitchen running.</p>
+                        <a href="services.html"
+                            class="text-[var(--accent-color)] font-semibold text-sm hover:underline flex items-center gap-2">Learn
+                            More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <!-- Card 2 -->
-                <div class="bg-[var(--bg-card)] rounded-2xl overflow-hidden shadow-lg border border-[var(--border-color)] group hover:-translate-y-2 transition-all">
+                <div
+                    class="bg-[var(--bg-card)] rounded-2xl overflow-hidden shadow-lg border border-[var(--border-color)] group hover:-translate-y-2 transition-all">
                     <div class="h-56 overflow-hidden relative">
-                        <img src="images/pexels-mikhail-nilov-9241758.jpg" alt="Laundry Repairs" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <img src="images/pexels-mikhail-nilov-9241758.jpg" alt="Laundry Repairs"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                     </div>
                     <div class="p-8 relative">
-                        <div class="w-12 h-12 bg-[var(--accent-color)] text-white rounded-full flex items-center justify-center absolute -top-6 right-6 border-4 border-[var(--bg-card)]"><i class="fas fa-tshirt"></i></div>
-                        <h3 class="text-xl font-bold brand-font mb-3 text-[var(--text-main)]">Laundry Machines</h3>
-                        <p class="text-[var(--text-muted)] text-sm mb-4 leading-relaxed">Washers and dryers fixed quickly to prevent laundry pile-ups and keep your routine smooth.</p>
-                        <a href="services.html" class="text-[var(--accent-color)] font-bold text-sm hover:underline flex items-center gap-2">Learn More <i class="fas fa-arrow-right"></i></a>
+                        <div
+                            class="w-12 h-12 bg-[var(--accent-color)] text-white rounded-full flex items-center justify-center absolute -top-6 right-6 border-4 border-[var(--bg-card)]">
+                            <i class="fas fa-tshirt"></i></div>
+                        <h3 class="text-xl font-semibold brand-font mb-3 text-[var(--text-main)]">Laundry Machines</h3>
+                        <p class="text-[var(--text-muted)] text-sm mb-4 leading-relaxed">Washers and dryers fixed
+                            quickly to prevent laundry pile-ups and keep your routine smooth.</p>
+                        <a href="services.html"
+                            class="text-[var(--accent-color)] font-semibold text-sm hover:underline flex items-center gap-2">Learn
+                            More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <!-- Card 3 -->
-                <div class="bg-[var(--bg-card)] rounded-2xl overflow-hidden shadow-lg border border-[var(--border-color)] group hover:-translate-y-2 transition-all">
+                <div
+                    class="bg-[var(--bg-card)] rounded-2xl overflow-hidden shadow-lg border border-[var(--border-color)] group hover:-translate-y-2 transition-all">
                     <div class="h-56 overflow-hidden relative">
-                        <img src="images/pexels-steve-978743.jpg" alt="HVAC Repairs" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <img src="images/pexels-steve-978743.jpg" alt="HVAC Repairs"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                     </div>
                     <div class="p-8 relative">
-                        <div class="w-12 h-12 bg-[var(--accent-color)] text-white rounded-full flex items-center justify-center absolute -top-6 right-6 border-4 border-[var(--bg-card)]"><i class="fas fa-snowflake"></i></div>
-                        <h3 class="text-xl font-bold brand-font mb-3 text-[var(--text-main)]">HVAC & Cooling</h3>
-                        <p class="text-[var(--text-muted)] text-sm mb-4 leading-relaxed">Air conditioning and heating systems restored fast for your ultimate indoor comfort.</p>
-                        <a href="services.html" class="text-[var(--accent-color)] font-bold text-sm hover:underline flex items-center gap-2">Learn More <i class="fas fa-arrow-right"></i></a>
+                        <div
+                            class="w-12 h-12 bg-[var(--accent-color)] text-white rounded-full flex items-center justify-center absolute -top-6 right-6 border-4 border-[var(--bg-card)]">
+                            <i class="fas fa-snowflake"></i></div>
+                        <h3 class="text-xl font-semibold brand-font mb-3 text-[var(--text-main)]">HVAC & Cooling</h3>
+                        <p class="text-[var(--text-muted)] text-sm mb-4 leading-relaxed">Air conditioning and heating
+                            systems restored fast for your ultimate indoor comfort.</p>
+                        <a href="services.html"
+                            class="text-[var(--accent-color)] font-semibold text-sm hover:underline flex items-center gap-2">Learn
+                            More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -729,44 +799,63 @@
     <section class="py-20 bg-[var(--bg-color)] border-b border-[var(--border-color)] overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div class="relative group">
-                <div class="absolute -inset-4 bg-[var(--accent-color)]/20 rounded-3xl transform rotate-3 z-0 transition-transform duration-500 group-hover:rotate-6"></div>
-                <img src="images/pexels-shkrabaanthony-5853952.jpg" alt="Expert Technician" class="relative z-10 rounded-2xl shadow-2xl w-full h-[500px] object-cover">
-                <div class="absolute -bottom-6 -right-6 bg-[var(--bg-card)] p-6 rounded-2xl shadow-xl z-20 border border-[var(--border-color)] flex items-center gap-4 animate-float">
-                    <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center text-[var(--accent-color)] text-2xl">
+                <div
+                    class="absolute -inset-4 bg-[var(--accent-color)]/20 rounded-3xl transform rotate-3 z-0 transition-transform duration-500 group-hover:rotate-6">
+                </div>
+                <img src="images/pexels-shkrabaanthony-5853952.jpg" alt="Expert Technician"
+                    class="relative z-10 rounded-2xl shadow-2xl w-full h-[500px] object-cover">
+                <div
+                    class="absolute -bottom-6 -right-6 bg-[var(--bg-card)] p-6 rounded-2xl shadow-xl z-20 border border-[var(--border-color)] flex items-center gap-4 animate-float">
+                    <div
+                        class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center text-[var(--accent-color)] text-2xl">
                         <i class="fas fa-award"></i>
                     </div>
                     <div>
-                        <span class="block text-4xl font-black text-[var(--accent-color)] brand-font leading-none">15+</span>
-                        <span class="text-sm font-bold text-[var(--text-muted)] uppercase tracking-wider">Years Experience</span>
+                        <span
+                            class="block text-4xl font-semibold text-[var(--accent-color)] brand-font leading-none">15+</span>
+                        <span class="text-sm font-semibold text-[var(--text-muted)] uppercase tracking-wider">Years
+                            Experience</span>
                     </div>
                 </div>
             </div>
             <div>
-                <span class="text-[var(--accent-color)] font-bold text-sm uppercase tracking-widest mb-2 block">Why Choose Us</span>
-                <h2 class="text-3xl md:text-4xl font-black brand-font mb-6 text-[var(--text-main)]">Unmatched Expertise in Every Single Repair</h2>
+                <span class="text-[var(--accent-color)] font-semibold text-sm uppercase tracking-widest mb-2 block">Why
+                    Choose Us</span>
+                <h2 class="text-3xl md:text-4xl font-semibold brand-font mb-6 text-[var(--text-main)]">Unmatched Expertise
+                    in Every Single Repair</h2>
                 <p class="text-[var(--text-muted)] mb-8 leading-relaxed text-lg">
-                    We don't just fix appliances; we restore your peace of mind. Our licensed technicians undergo rigorous training to ensure top-tier quality for your household.
+                    We don't just fix appliances; we restore your peace of mind. Our licensed technicians undergo
+                    rigorous training to ensure top-tier quality for your household.
                 </p>
                 <ul class="space-y-6">
                     <li class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-full bg-[var(--menu-hover-bg)] text-[var(--accent-color)] flex items-center justify-center shrink-0 text-xl border border-[var(--accent-color)]/20"><i class="fas fa-shield-alt"></i></div>
+                        <div
+                            class="w-12 h-12 rounded-full bg-[var(--menu-hover-bg)] text-[var(--accent-color)] flex items-center justify-center shrink-0 text-xl border border-[var(--accent-color)]/20">
+                            <i class="fas fa-shield-alt"></i></div>
                         <div>
-                            <h4 class="font-bold text-[var(--text-main)] text-lg">Fully Insured & Licensed</h4>
-                            <p class="text-[var(--text-muted)] text-sm mt-1 leading-relaxed">Your property is completely safe with our certified pros who treat your home with total respect.</p>
+                            <h4 class="font-semibold text-[var(--text-main)] text-lg">Fully Insured & Licensed</h4>
+                            <p class="text-[var(--text-muted)] text-sm mt-1 leading-relaxed">Your property is completely
+                                safe with our certified pros who treat your home with total respect.</p>
                         </div>
                     </li>
                     <li class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-full bg-[var(--menu-hover-bg)] text-[var(--accent-color)] flex items-center justify-center shrink-0 text-xl border border-[var(--accent-color)]/20"><i class="fas fa-clock"></i></div>
+                        <div
+                            class="w-12 h-12 rounded-full bg-[var(--menu-hover-bg)] text-[var(--accent-color)] flex items-center justify-center shrink-0 text-xl border border-[var(--accent-color)]/20">
+                            <i class="fas fa-clock"></i></div>
                         <div>
-                            <h4 class="font-bold text-[var(--text-main)] text-lg">On-Time Guarantee</h4>
-                            <p class="text-[var(--text-muted)] text-sm mt-1 leading-relaxed">We value your time. We arrive exactly when scheduled and work efficiently to get things running.</p>
+                            <h4 class="font-semibold text-[var(--text-main)] text-lg">On-Time Guarantee</h4>
+                            <p class="text-[var(--text-muted)] text-sm mt-1 leading-relaxed">We value your time. We
+                                arrive exactly when scheduled and work efficiently to get things running.</p>
                         </div>
                     </li>
                     <li class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-full bg-[var(--menu-hover-bg)] text-[var(--accent-color)] flex items-center justify-center shrink-0 text-xl border border-[var(--accent-color)]/20"><i class="fas fa-tools"></i></div>
+                        <div
+                            class="w-12 h-12 rounded-full bg-[var(--menu-hover-bg)] text-[var(--accent-color)] flex items-center justify-center shrink-0 text-xl border border-[var(--accent-color)]/20">
+                            <i class="fas fa-tools"></i></div>
                         <div>
-                            <h4 class="font-bold text-[var(--text-main)] text-lg">Genuine OEM Parts</h4>
-                            <p class="text-[var(--text-muted)] text-sm mt-1 leading-relaxed">We use original equipment manufacturer parts to ensure long-lasting appliance health and safety.</p>
+                            <h4 class="font-semibold text-[var(--text-main)] text-lg">Genuine OEM Parts</h4>
+                            <p class="text-[var(--text-muted)] text-sm mt-1 leading-relaxed">We use original equipment
+                                manufacturer parts to ensure long-lasting appliance health and safety.</p>
                         </div>
                     </li>
                 </ul>
@@ -778,48 +867,67 @@
     <section class="py-24 bg-[var(--bg-secondary)] border-b border-[var(--border-color)] overflow-hidden">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-[var(--accent-color)] font-bold text-sm uppercase tracking-widest mb-2 block">Easy Booking</span>
-                <h2 class="text-3xl md:text-5xl font-black brand-font mb-4 text-[var(--text-main)]">Simple 3-Step Process</h2>
-                <p class="text-[var(--text-muted)] text-lg">Getting your appliances fixed has never been easier. We value your time and have streamlined our service process.</p>
+                <span class="text-[var(--accent-color)] font-semibold text-sm uppercase tracking-widest mb-2 block">Easy
+                    Booking</span>
+                <h2 class="text-3xl md:text-5xl font-semibold brand-font mb-4 text-[var(--text-main)]">Simple 3-Step
+                    Process</h2>
+                <p class="text-[var(--text-muted)] text-lg">Getting your appliances fixed has never been easier. We
+                    value your time and have streamlined our service process.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative mt-10">
                 <!-- Connecting Line Desktop -->
-                <div class="hidden md:block absolute top-24 left-[16%] right-[16%] h-1 bg-gradient-to-r from-blue-300 to-blue-500 opacity-30 z-0"></div>
+                <div
+                    class="hidden md:block absolute top-24 left-[16%] right-[16%] h-1 bg-gradient-to-r from-blue-300 to-blue-500 opacity-30 z-0">
+                </div>
                 <!-- Step 1 -->
                 <div class="flex flex-col items-center text-center relative z-10 group">
-                    <div class="w-48 h-48 rounded-full overflow-hidden mb-6 border-4 border-[var(--bg-card)] shadow-xl group-hover:-translate-y-2 transition-transform duration-300">
-                        <img src="images/pexels-multitech-institute-2155038539-33671149.jpg" alt="Step 1" class="w-full h-full object-cover">
+                    <div
+                        class="w-48 h-48 rounded-full overflow-hidden mb-6 border-4 border-[var(--bg-card)] shadow-xl group-hover:-translate-y-2 transition-transform duration-300">
+                        <img src="images/pexels-multitech-institute-2155038539-33671149.jpg" alt="Step 1"
+                            class="w-full h-full object-cover">
                     </div>
-                    <span class="w-10 h-10 rounded-full bg-[var(--accent-color)] text-white font-black text-lg flex items-center justify-center -mt-12 mb-4 z-20 border-4 border-[var(--bg-card)] shadow-md">1</span>
-                    <h3 class="text-xl font-bold brand-font mb-2 text-[var(--text-main)]">Book Appointment</h3>
-                    <p class="text-[var(--text-muted)] text-sm leading-relaxed px-4">Schedule a time that works best for you online or via our dedicated phone line.</p>
+                    <span
+                        class="w-10 h-10 rounded-full bg-[var(--accent-color)] text-white font-semibold text-lg flex items-center justify-center -mt-12 mb-4 z-20 border-4 border-[var(--bg-card)] shadow-md">1</span>
+                    <h3 class="text-xl font-semibold brand-font mb-2 text-[var(--text-main)]">Book Appointment</h3>
+                    <p class="text-[var(--text-muted)] text-sm leading-relaxed px-4">Schedule a time that works best for
+                        you online or via our dedicated phone line.</p>
                 </div>
                 <!-- Step 2 -->
                 <div class="flex flex-col items-center text-center relative z-10 group">
-                    <div class="w-48 h-48 rounded-full overflow-hidden mb-6 border-4 border-[var(--bg-card)] shadow-xl group-hover:-translate-y-2 transition-transform duration-300">
-                        <img src="images/pexels-multitech-institute-2155038539-33925031.jpg" alt="Step 2" class="w-full h-full object-cover">
+                    <div
+                        class="w-48 h-48 rounded-full overflow-hidden mb-6 border-4 border-[var(--bg-card)] shadow-xl group-hover:-translate-y-2 transition-transform duration-300">
+                        <img src="images/pexels-multitech-institute-2155038539-33925031.jpg" alt="Step 2"
+                            class="w-full h-full object-cover">
                     </div>
-                    <span class="w-10 h-10 rounded-full bg-[var(--accent-color)] text-white font-black text-lg flex items-center justify-center -mt-12 mb-4 z-20 border-4 border-[var(--bg-card)] shadow-md">2</span>
-                    <h3 class="text-xl font-bold brand-font mb-2 text-[var(--text-main)]">Expert Diagnosis</h3>
-                    <p class="text-[var(--text-muted)] text-sm leading-relaxed px-4">Our tech arrives, inspects the appliance, and provides a transparent, upfront price quote.</p>
+                    <span
+                        class="w-10 h-10 rounded-full bg-[var(--accent-color)] text-white font-semibold text-lg flex items-center justify-center -mt-12 mb-4 z-20 border-4 border-[var(--bg-card)] shadow-md">2</span>
+                    <h3 class="text-xl font-semibold brand-font mb-2 text-[var(--text-main)]">Expert Diagnosis</h3>
+                    <p class="text-[var(--text-muted)] text-sm leading-relaxed px-4">Our tech arrives, inspects the
+                        appliance, and provides a transparent, upfront price quote.</p>
                 </div>
                 <!-- Step 3 -->
                 <div class="flex flex-col items-center text-center relative z-10 group">
-                    <div class="w-48 h-48 rounded-full overflow-hidden mb-6 border-4 border-[var(--bg-card)] shadow-xl group-hover:-translate-y-2 transition-transform duration-300">
-                        <img src="images/pexels-multitech-institute-2155038539-34099331.jpg" alt="Step 3" class="w-full h-full object-cover">
+                    <div
+                        class="w-48 h-48 rounded-full overflow-hidden mb-6 border-4 border-[var(--bg-card)] shadow-xl group-hover:-translate-y-2 transition-transform duration-300">
+                        <img src="images/pexels-multitech-institute-2155038539-34099331.jpg" alt="Step 3"
+                            class="w-full h-full object-cover">
                     </div>
-                    <span class="w-10 h-10 rounded-full bg-[var(--accent-color)] text-white font-black text-lg flex items-center justify-center -mt-12 mb-4 z-20 border-4 border-[var(--bg-card)] shadow-md">3</span>
-                    <h3 class="text-xl font-bold brand-font mb-2 text-[var(--text-main)]">Speedy Repair</h3>
-                    <p class="text-[var(--text-muted)] text-sm leading-relaxed px-4">We complete the repair efficiently, test the unit, and clean up the workspace.</p>
+                    <span
+                        class="w-10 h-10 rounded-full bg-[var(--accent-color)] text-white font-semibold text-lg flex items-center justify-center -mt-12 mb-4 z-20 border-4 border-[var(--bg-card)] shadow-md">3</span>
+                    <h3 class="text-xl font-semibold brand-font mb-2 text-[var(--text-main)]">Speedy Repair</h3>
+                    <p class="text-[var(--text-muted)] text-sm leading-relaxed px-4">We complete the repair efficiently,
+                        test the unit, and clean up the workspace.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ================= SECTION 4: TESTIMONIALS & STATS (50 Lines) ================= -->
-    <section class="relative py-24 overflow-hidden flex items-center justify-center border-b border-[var(--border-color)] bg-slate-900">
+    <section
+        class="relative py-24 overflow-hidden flex items-center justify-center border-b border-[var(--border-color)] bg-slate-900">
         <div class="absolute inset-0 z-0">
-            <img src="images/pexels-alihaki-16061070.jpg" alt="Background" class="w-full h-full object-cover object-center opacity-30 mix-blend-overlay grayscale">
+            <img src="images/pexels-alihaki-16061070.jpg" alt="Background"
+                class="w-full h-full object-cover object-center opacity-30 mix-blend-overlay grayscale">
             <div class="absolute inset-0 bg-gradient-to-r from-[#0F172A] via-[#0F172A]/90 to-[#0F172A]/60"></div>
         </div>
         <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
@@ -827,34 +935,47 @@
                 <!-- Testimonial -->
                 <div class="pr-0 lg:pr-10">
                     <i class="fas fa-quote-left text-6xl text-[var(--accent-color)] mb-6 opacity-60"></i>
-                    <h2 class="text-3xl md:text-4xl font-bold text-white brand-font mb-8 leading-tight">
-                        "ElectroFix saved our restaurant's freezer during a busy holiday weekend. Fast, professional, and incredibly reliable. Highly recommended!"
+                    <h2 class="text-3xl md:text-4xl font-semibold text-white brand-font mb-8 leading-tight">
+                        "ElectroFix saved our restaurant's freezer during a busy holiday weekend. Fast, professional,
+                        and incredibly reliable. Highly recommended!"
                     </h2>
                     <div class="flex items-center gap-5">
-                        <img src="images/pexels-kathleen-austin-kuhn-2152973960-32497160.jpg" class="w-16 h-16 rounded-full border-2 border-[var(--accent-color)] object-cover shadow-lg" alt="Reviewer">
+                        <img src="images/pexels-kathleen-austin-kuhn-2152973960-32497160.jpg"
+                            class="w-16 h-16 rounded-full border-2 border-[var(--accent-color)] object-cover shadow-lg"
+                            alt="Reviewer">
                         <div>
-                            <h4 class="text-white font-bold text-lg tracking-wide">Sarah Jenkins</h4>
-                            <span class="text-[var(--accent-dark)] text-sm font-bold uppercase tracking-widest">Local Cafe Owner</span>
+                            <h4 class="text-white font-semibold text-lg tracking-wide">Sarah Jenkins</h4>
+                            <span class="text-[var(--accent-dark)] text-sm font-semibold uppercase tracking-widest">Local
+                                Cafe Owner</span>
                         </div>
                     </div>
                 </div>
                 <!-- Stats Grid -->
                 <div class="grid grid-cols-2 gap-4 sm:gap-6">
-                    <div class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 text-center hover:bg-white/10 transition-colors">
-                        <h3 class="text-4xl sm:text-5xl font-black text-white mb-2 brand-font">10k<span class="text-[var(--accent-color)]">+</span></h3>
-                        <p class="text-slate-300 text-xs sm:text-sm font-bold uppercase tracking-wider">Repairs Done</p>
+                    <div
+                        class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 text-center hover:bg-white/10 transition-colors">
+                        <h3 class="text-4xl sm:text-5xl font-semibold text-white mb-2 brand-font">10k<span
+                                class="text-[var(--accent-color)]">+</span></h3>
+                        <p class="text-slate-300 text-xs sm:text-sm font-semibold uppercase tracking-wider">Repairs Done</p>
                     </div>
-                    <div class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 text-center hover:bg-white/10 transition-colors">
-                        <h3 class="text-4xl sm:text-5xl font-black text-white mb-2 brand-font">4.9<span class="text-[var(--accent-color)]">/5</span></h3>
-                        <p class="text-slate-300 text-xs sm:text-sm font-bold uppercase tracking-wider">Average Rating</p>
+                    <div
+                        class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 text-center hover:bg-white/10 transition-colors">
+                        <h3 class="text-4xl sm:text-5xl font-semibold text-white mb-2 brand-font">4.9<span
+                                class="text-[var(--accent-color)]">/5</span></h3>
+                        <p class="text-slate-300 text-xs sm:text-sm font-semibold uppercase tracking-wider">Average Rating
+                        </p>
                     </div>
-                    <div class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 text-center hover:bg-white/10 transition-colors">
-                        <h3 class="text-4xl sm:text-5xl font-black text-white mb-2 brand-font">25<span class="text-[var(--accent-color)]">+</span></h3>
-                        <p class="text-slate-300 text-xs sm:text-sm font-bold uppercase tracking-wider">Master Techs</p>
+                    <div
+                        class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 text-center hover:bg-white/10 transition-colors">
+                        <h3 class="text-4xl sm:text-5xl font-semibold text-white mb-2 brand-font">25<span
+                                class="text-[var(--accent-color)]">+</span></h3>
+                        <p class="text-slate-300 text-xs sm:text-sm font-semibold uppercase tracking-wider">Master Techs</p>
                     </div>
-                    <div class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 text-center hover:bg-white/10 transition-colors">
-                        <h3 class="text-4xl sm:text-5xl font-black text-white mb-2 brand-font">99<span class="text-[var(--accent-color)]">%</span></h3>
-                        <p class="text-slate-300 text-xs sm:text-sm font-bold uppercase tracking-wider">Same Day Fix</p>
+                    <div
+                        class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 text-center hover:bg-white/10 transition-colors">
+                        <h3 class="text-4xl sm:text-5xl font-semibold text-white mb-2 brand-font">99<span
+                                class="text-[var(--accent-color)]">%</span></h3>
+                        <p class="text-slate-300 text-xs sm:text-sm font-semibold uppercase tracking-wider">Same Day Fix</p>
                     </div>
                 </div>
             </div>
@@ -864,31 +985,43 @@
     <!-- ================= SECTION 5: DELIVERY & CTA (50 Lines) ================= -->
     <section class="py-24 bg-[var(--bg-color)] border-b border-[var(--border-color)]">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="bg-[var(--bg-card)] rounded-3xl overflow-hidden shadow-2xl border border-[var(--border-color)] flex flex-col md:flex-row group">
-                <div class="w-full md:w-1/2 p-10 lg:p-16 flex flex-col justify-center text-start relative z-10 bg-[var(--bg-card)]">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-100 text-green-700 text-xs font-bold uppercase tracking-widest mb-6 w-max border border-green-200">
+            <div
+                class="bg-[var(--bg-card)] rounded-3xl overflow-hidden shadow-2xl border border-[var(--border-color)] flex flex-col md:flex-row group">
+                <div
+                    class="w-full md:w-1/2 p-6 sm:p-10 lg:p-16 flex flex-col justify-center text-start relative z-10 bg-[var(--bg-card)]">
+                    <div
+                        class="inline-flex items-center flex-wrap gap-2 px-4 py-1.5 rounded-3xl sm:rounded-full bg-green-100 text-green-700 text-xs font-semibold uppercase tracking-widest mb-6 w-fit max-w-full border border-green-200">
                         <i class="fas fa-truck-fast"></i> Appliance Delivery Available
                     </div>
-                    <h2 class="text-3xl md:text-5xl font-black brand-font mb-6 text-[var(--text-main)] leading-tight">
-                        Need Parts or <br><span class="text-[var(--accent-color)]">Replacement</span> Units?
+                    <h2 class="text-3xl md:text-5xl font-semibold brand-font mb-6 text-[var(--text-main)] leading-tight">
+                        Need Parts or <br class="hidden sm:block"><span class="text-[var(--accent-color)]">Replacement</span> Units?
                     </h2>
-                    <p class="text-[var(--text-muted)] mb-8 leading-relaxed text-lg">
-                        We don't just repair. If your appliance is beyond saving, we offer rapid delivery and professional installation of premium replacement units straight to your doorstep.
+                    <p class="text-[var(--text-muted)] mb-8 leading-relaxed text-base sm:text-lg">
+                        We don't just repair. If your appliance is beyond saving, we offer rapid delivery and
+                        professional installation of premium replacement units straight to your doorstep.
                     </p>
                     <ul class="mb-8 space-y-3">
-                        <li class="flex items-center gap-2 text-sm font-bold text-[var(--text-muted)]"><i class="fas fa-check-circle text-green-500"></i> Free removal of old units</li>
-                        <li class="flex items-center gap-2 text-sm font-bold text-[var(--text-muted)]"><i class="fas fa-check-circle text-green-500"></i> Same-day local delivery</li>
-                        <li class="flex items-center gap-2 text-sm font-bold text-[var(--text-muted)]"><i class="fas fa-check-circle text-green-500"></i> Professional installation setup</li>
+                        <li class="flex items-center gap-2 text-sm font-semibold text-[var(--text-muted)]"><i
+                                class="fas fa-check-circle text-green-500 shrink-0"></i> <span>Free removal of old units</span></li>
+                        <li class="flex items-center gap-2 text-sm font-semibold text-[var(--text-muted)]"><i
+                                class="fas fa-check-circle text-green-500 shrink-0"></i> <span>Same-day local delivery</span></li>
+                        <li class="flex items-center gap-2 text-sm font-semibold text-[var(--text-muted)]"><i
+                                class="fas fa-check-circle text-green-500 shrink-0"></i> <span>Professional installation setup</span></li>
                     </ul>
-                    <a href="delivery.html" class="btn btn-solid w-max !py-4 !px-8 text-sm flex items-center gap-3 shadow-lg hover:shadow-xl transition-all">
+                    <a href="delivery.html"
+                        class="btn btn-solid w-full sm:w-max !py-4 !px-8 text-sm flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-all">
                         <i class="fas fa-box-open text-lg"></i> Request Delivery Service
                     </a>
                 </div>
                 <div class="w-full md:w-1/2 relative min-h-[400px] overflow-hidden">
-                    <img src="images/pexels-tanfeez-10699353.jpg" alt="Delivery Team" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-r from-[var(--bg-card)] via-[var(--bg-card)]/50 to-transparent w-32 hidden md:block"></div>
+                    <img src="images/pexels-tanfeez-10699353.jpg" alt="Delivery Team"
+                        class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[var(--bg-card)] via-[var(--bg-card)]/50 to-transparent w-32 hidden md:block">
+                    </div>
                     <!-- Overlay label -->
-                    <div class="absolute bottom-6 right-6 bg-white/90 backdrop-blur text-slate-900 px-4 py-2 rounded-lg font-bold text-sm shadow-xl flex items-center gap-2">
+                    <div
+                        class="absolute bottom-6 right-6 bg-white/90 backdrop-blur text-slate-900 px-4 py-2 rounded-lg font-semibold text-sm shadow-xl flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> GPS Tracked Fleet
                     </div>
                 </div>
@@ -903,7 +1036,7 @@
                 <div class="lg:col-span-4">
                     <div class="mb-6">
                         <a href="index.html"
-                            class="brand-font text-2xl lg:text-3xl font-bold tracking-tight flex items-center gap-2"
+                            class="brand-font text-2xl lg:text-3xl font-semibold tracking-tight flex items-center gap-2"
                             style="color: var(--text-main) !important; text-decoration: none;">
                             <i class="fa-solid fa-plug-circle-bolt text-[var(--accent-color)]"></i> ElectroFix
                         </a>
@@ -915,7 +1048,7 @@
                     <div class="flex space-x-3">
                         <a href="#" class="social-link-circle"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="social-link-circle"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-link-circle"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link-circle"><i class="fa-brands fa-x-twitter"></i></a>
                     </div>
                 </div>
 
@@ -951,7 +1084,7 @@
                                         90210</span></li>
                                 <li class="flex items-center"><i class="fas fa-phone me-3 shrink-0"
                                         style="color: var(--accent-color);"></i><a href="tel:+18005559463"
-                                        class="break-all font-bold">1-800-555-REPAIR</a></li>
+                                        class="break-all font-semibold">1-800-555-REPAIR</a></li>
                                 <li class="flex items-center"><i class="fas fa-envelope me-3 shrink-0"
                                         style="color: var(--accent-color);"></i><a href="mailto:support@electrofix.com"
                                         class="break-all">support@electrofix.com</a></li>
